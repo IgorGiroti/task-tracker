@@ -20,6 +20,10 @@ python -m task_tracker complete 1
 python -m task_tracker list
 ```
 
+Use `python -m task_tracker list --completed` to show only completed tasks, or
+`python -m task_tracker list --incomplete` to show only incomplete tasks. Without
+either option, the list includes all tasks.
+
 By default, data is stored in `tasks.json` in the current directory. Pass `--file PATH` before the command to use another file, for example `python -m task_tracker --file demo.json list`.
 
 ## Tests

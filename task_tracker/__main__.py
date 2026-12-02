@@ -11,7 +11,12 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     add = commands.add_parser("add", help="Add a task")
     add.add_argument("title")
-    commands.add_parser("list", help="List all tasks")
+    list_command = commands.add_parser("list", help="List tasks")
+    status = list_command.add_mutually_exclusive_group()
+    status.add_argument("--completed", dest="completed", action="store_const", const=True,
+                        default=None, help="List only completed tasks")
+    status.add_argument("--incomplete", dest="completed", action="store_const", const=False,
+                        help="List only incomplete tasks")
     complete = commands.add_parser("complete", help="Mark a task complete")
     complete.add_argument("id", type=int)
     args = parser.parse_args()
@@ -24,7 +29,7 @@ def main():
             task = complete_task(args.file, args.id)
             print(f"Completed task {task['id']}: {task['title']}")
         else:
-            for task in list_tasks(args.file):
+            for task in list_tasks(args.file, completed=args.completed):
                 mark = "x" if task["completed"] else " "
                 print(f"[{mark}] {task['id']}: {task['title']}")
     except ValueError as error:
