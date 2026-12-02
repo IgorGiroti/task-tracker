@@ -1,5 +1,7 @@
 # Task tracker
 
+This project is for IA learning/study and experimentation purposes only.
+
 A small command-line task list written in Python. Tasks are stored in a JSON file so they remain available between commands. This project uses only the Python standard library.
 
 ## Requirements
