@@ -27,6 +27,18 @@ class TaskServiceTests(unittest.TestCase):
         complete_task(self.path, 1)
         self.assertTrue(list_tasks(self.path)[0]["completed"])
 
+    def test_lists_tasks_by_completion_status(self):
+        add_task(self.path, "Read")
+        incomplete = add_task(self.path, "Write")
+        completed = complete_task(self.path, 1)
+        self.assertEqual(list_tasks(self.path), [completed, incomplete])
+        self.assertEqual(list_tasks(self.path, completed=True), [completed])
+        self.assertEqual(list_tasks(self.path, completed=False), [incomplete])
+
+    def test_filter_with_no_matches_returns_empty_list(self):
+        add_task(self.path, "Read")
+        self.assertEqual(list_tasks(self.path, completed=True), [])
+
     def test_missing_task_raises_error(self):
         with self.assertRaises(ValueError):
             complete_task(self.path, 99)
