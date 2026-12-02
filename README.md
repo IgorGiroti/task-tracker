@@ -18,7 +18,11 @@ python -m task_tracker add "Choose an experiment task"
 python -m task_tracker list
 python -m task_tracker complete 1
 python -m task_tracker list
+python -m task_tracker list --completed
+python -m task_tracker list --incomplete
 ```
+
+Use `--completed` or `--incomplete` with `list` to show only tasks with that status. Without a filter, `list` shows all tasks.
 
 By default, data is stored in `tasks.json` in the current directory. Pass `--file PATH` before the command to use another file, for example `python -m task_tracker --file demo.json list`.
 

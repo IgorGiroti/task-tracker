@@ -22,6 +22,18 @@ class TaskServiceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             add_task(self.path, "  ")
 
+    def test_lists_tasks_by_completion_status(self):
+        first = add_task(self.path, "Read")
+        second = add_task(self.path, "Write")
+        first = complete_task(self.path, first["id"])
+        self.assertEqual(list_tasks(self.path), [first, second])
+        self.assertEqual(list_tasks(self.path, completed=True), [first])
+        self.assertEqual(list_tasks(self.path, completed=False), [second])
+
+    def test_filter_with_no_matching_tasks(self):
+        add_task(self.path, "Read")
+        self.assertEqual(list_tasks(self.path, completed=True), [])
+
     def test_completes_existing_task(self):
         add_task(self.path, "Read")
         complete_task(self.path, 1)

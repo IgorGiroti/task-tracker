@@ -15,8 +15,11 @@ def add_task(path, title):
     return task
 
 
-def list_tasks(path):
-    return load_tasks(path)
+def list_tasks(path, completed=None):
+    tasks = load_tasks(path)
+    if completed is None:
+        return tasks
+    return [task for task in tasks if task["completed"] == completed]
 
 
 def complete_task(path, task_id):
