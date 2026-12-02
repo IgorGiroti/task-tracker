@@ -32,3 +32,19 @@ Tasks are stored in a local JSON file.
 8. Keep changes focused on the requested task.
 9. Add tests for new behavior and relevant edge cases.
 10. Use temporary files in tests; do not modify a user's `tasks.json`.
+
+## Verification
+
+Run the existing and new tests from the project root:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Check the command-line help:
+
+```powershell
+python -m task_tracker --help
+```
+
+Report which checks you ran and their results.
