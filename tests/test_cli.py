@@ -6,6 +6,17 @@ from pathlib import Path
 
 
 class CommandLineTests(unittest.TestCase):
+    def test_priority_due_and_invalid_date(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = str(Path(directory) / "tasks.json")
+            base = [sys.executable, "-m", "task_tracker", "--file", path]
+            subprocess.run(base + ["add", "Late", "--priority", "high", "--due", "2000-01-01"], check=True, capture_output=True, text=True)
+            result = subprocess.run(base + ["list", "--priority", "high", "--overdue"], check=True, capture_output=True, text=True)
+            self.assertEqual(result.stdout.strip(), "[ ] 1: Late (priority=high, due=2000-01-01)")
+            result = subprocess.run(base + ["add", "Bad", "--due", "invalid"], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("valid YYYY-MM-DD", result.stderr)
+
     def test_list_status_filters_and_conflicting_flags(self):
         with tempfile.TemporaryDirectory() as directory:
             path = str(Path(directory) / "tasks.json")

@@ -1,50 +1,10 @@
 # Project instructions
 
-## Project overview
+Python 3.10+ command-line task tracker; standard library only. Run from this directory.
 
-This is a small command-line task tracker for learning and study.
-Users can add tasks, list tasks, and mark tasks as completed.
-Tasks are stored in a local JSON file.
-
-## Stack and setup
-
-- Language: Python 3.10 or later.
-- Dependencies: Python standard library only.
-- No installation or build step is required.
-- Run commands from the project root.
-
-## Project structure
-
-- `task_tracker/__main__.py`: command-line argument parsing and output.
-- `task_tracker/service.py`: task operations and validation.
-- `task_tracker/storage.py`: JSON persistence.
-- `tests/`: service and command-line tests.
-
-## Implementation constraints
-
-1. Keep the project dependency-free.
-2. Preserve existing commands and their behavior.
-3. Keep command-line parsing in `__main__.py`.
-4. Keep task operations in the service module.
-5. Keep JSON reading and writing in the storage module.
-6. Preserve existing task data and the JSON record format.
-7. Handle invalid input with a clear error message.
-8. Keep changes focused on the requested task.
-9. Add tests for new behavior and relevant edge cases.
-10. Use temporary files in tests; do not modify a user's `tasks.json`.
-
-## Verification
-
-Run the existing and new tests from the project root:
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-Check the command-line help:
-
-```powershell
-python -m task_tracker --help
-```
-
-Report which checks you ran and their results.
+- Start: `python -m task_tracker --help`
+- Verify: `python -m unittest discover -s tests -v`
+- Preserve existing commands and JSON records, including older records without optional fields.
+- Keep CLI parsing in `task_tracker/__main__.py`, task rules in `service.py`, and persistence in `storage.py`.
+- Use temporary data files in tests; cover new behavior and relevant edge cases.
+- See [README.md](README.md) for usage and the code map.

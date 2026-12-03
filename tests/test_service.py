@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 from task_tracker.service import add_task, complete_task, list_tasks
@@ -42,3 +43,18 @@ class TaskServiceTests(unittest.TestCase):
     def test_missing_task_raises_error(self):
         with self.assertRaises(ValueError):
             complete_task(self.path, 99)
+
+    def test_priority_and_overdue_filters_preserve_legacy_records(self):
+        legacy = add_task(self.path, "Legacy")
+        late = add_task(self.path, "Late", priority="high", due="2024-01-01")
+        done = add_task(self.path, "Done", priority="high", due="2024-01-01")
+        complete_task(self.path, done["id"])
+        self.assertEqual(list_tasks(self.path, priority="medium"), [legacy])
+        self.assertEqual(list_tasks(self.path, priority="high", overdue=True, today=date(2024, 1, 2)), [late])
+        self.assertEqual(list_tasks(self.path, overdue=True, today=date(2024, 1, 1)), [])
+
+    def test_invalid_metadata_does_not_write_a_task(self):
+        for kwargs in ({"priority": "urgent"}, {"due": "2024-02-30"}, {"due": "20240101"}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                add_task(self.path, "Invalid", **kwargs)
+        self.assertEqual(list_tasks(self.path), [])

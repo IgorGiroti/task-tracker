@@ -24,6 +24,15 @@ python -m task_tracker list --incomplete
 
 Use `--completed` or `--incomplete` with `list` to show only tasks with that status. Without a filter, `list` shows all tasks.
 
+Tasks can also have a priority and a due date:
+
+```powershell
+python -m task_tracker add "Submit report" --priority high --due 2030-01-31
+python -m task_tracker list --priority high --overdue
+```
+
+Priority is `low`, `medium` (the default), or `high`; due dates use `YYYY-MM-DD`. Filters can be combined. `--overdue` selects incomplete tasks with a due date before the current local date. Existing records without these optional fields remain valid and have medium priority and no due date.
+
 By default, data is stored in `tasks.json` in the current directory. Pass `--file PATH` before the command to use another file, for example `python -m task_tracker --file demo.json list`.
 
 ## Tests
