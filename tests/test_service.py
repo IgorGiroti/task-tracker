@@ -1,4 +1,5 @@
 import tempfile
+import json
 import unittest
 from datetime import date
 from pathlib import Path
@@ -58,3 +59,10 @@ class TaskServiceTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 add_task(self.path, "Invalid", **kwargs)
         self.assertEqual(list_tasks(self.path), [])
+
+    def test_complete_preserves_older_record_and_extra_data(self):
+        original = {"id": 7, "title": "Old task", "completed": False, "note": "keep"}
+        self.path.write_text(json.dumps([original]), encoding="utf-8")
+        completed = complete_task(self.path, 7)
+        self.assertEqual(completed, {**original, "completed": True})
+        self.assertEqual(list_tasks(self.path, priority="medium"), [completed])
